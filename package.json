@@ -1,0 +1,27 @@
+{
+  "name": "medaxis",
+  "version": "1.0.0",
+  "description": "MedAxis — India's most complete Clinical Management Platform",
+  "private": true,
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "type-check": "turbo type-check",
+    "db:generate": "pnpm --filter @medaxis/db exec prisma generate",
+    "db:push": "pnpm --filter @medaxis/db exec prisma db push",
+    "db:migrate": "pnpm --filter @medaxis/db exec prisma migrate dev",
+    "db:studio": "pnpm --filter @medaxis/db exec prisma studio",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "setup": "pnpm install && pnpm docker:up && sleep 3 && pnpm db:generate && pnpm db:push"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.0"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
